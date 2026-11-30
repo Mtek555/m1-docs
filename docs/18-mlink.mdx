@@ -1,0 +1,99 @@
+---
+id: mlink
+title: "MLink"
+description: "Use the MLink desktop companion for M1 updates, card backups, diagnostics, and USB DFU recovery."
+slug: /mlink
+---
+
+<div className="guideMeta">Desktop tools · MLink</div>
+
+<p className="guideLede">MLink is the desktop companion for the MonstaTek M1. Connect your M1 over USB to manage firmware, back up supported microSD folders, recover the device, and collect diagnostics.</p>
+
+## Availability {#availability}
+
+MLink is currently a test application. The latest documented test delivery is **24e**, recorded on **November 17, 2026**. A public download is not yet available. Contact [MonstaTek support](mailto:support@monstatek.com) for availability and the appropriate test package.
+
+Platform targets are **macOS 14.4 or later** on Apple Silicon or Intel, and **Windows 10 or later** on x64. These are targets, not a claim that every platform has completed validation. Windows package testing was performed in a Windows 11 ARM64 virtual machine using x64 emulation; Intel Mac package testing used Rosetta on Apple Silicon.
+
+:::note[Test-build status]
+The documented Mac applications are ad-hoc signed and are not notarized. Windows packages are unsigned. Production app updates are not available yet; the delivered 24e application has no production app-update feed configured.
+:::
+
+For the recommended browser-based update workflow, use the [M1 Web Manager guide](./updating-firmware#web-manager).
+
+## What MLink does {#tools}
+
+| Tool | Purpose |
+| --- | --- |
+| Device information | View the connected M1's information and connection status. |
+| Component updates | Check and update M1 firmware, Radio Core, and supported databases. |
+| Install from File | Install M1 firmware from a local file. |
+| Card backup and restore | Back up and restore supported microSD folders. |
+| USB DFU recovery | Recover the main M1 firmware when a normal update cannot run. |
+| Diagnostics | Export device and application information for troubleshooting. |
+
+These features do not all have the same hardware validation coverage. Earlier Mac builds have recorded DFU recovery, local-file firmware installation, and card backup/restore results. Those are not fresh 24e hardware tests. Radio Core and database writes remain unverified in the current delivery record, and physical Windows validation remains outstanding.
+
+## Connect your M1 {#connect}
+
+1. Open the MLink application supplied for your computer.
+2. Connect the M1 directly to the computer with a USB-C cable that supports data.
+3. Close Web Manager and other applications using the M1 serial connection.
+4. Check that MLink detects the M1 before selecting an operation.
+5. Follow the application's instructions and keep the USB connection in place until the operation finishes.
+
+If you are using **USB Drive** to copy files, finish the transfer, safely eject the drive, and leave USB Drive before starting another operation. See [USB Drive](./usb#disconnect).
+
+## Firmware and component updates {#updates}
+
+Check M1 firmware and Radio Core separately; their version numbers do not need to match. Select the appropriate component in MLink and follow the instructions shown by the application.
+
+Use **Install from File** only with an M1 firmware image supplied for your device and release. Do not select a Radio Core image as the main M1 firmware. For release versions and the normal Web Manager workflow, see [Update M1](./updating-firmware).
+
+## Back up and restore card data {#backup}
+
+Use the card backup tool to save the supported microSD folders to your computer before recovery or other maintenance. Keep the backup until you have checked that your files are present and readable.
+
+For a restore, select the intended backup and review the destination and any replacement prompts before proceeding. Support covers the folders offered by MLink; do not assume that a card backup is a complete image of the card or a backup of internal firmware.
+
+## Enter DFU mode for recovery {#dfu-mode}
+
+DFU is the USB recovery mode used by MLink to restore the main M1 firmware. If the device is unresponsive, first try the [forced reboot](./recover-unresponsive-m1#forced-reboot). If it still cannot start normally, connect it to your computer, open MLink's recovery workflow, and follow this button sequence in order.
+
+### 1. Hold UP
+
+Press and hold **UP**.
+
+![Step 1: Press and hold the UP direction on the M1.](/img/mlink/dfu-1-hold-up.png)
+
+### 2. Add BACK + RIGHT
+
+Keep **UP** held. Also hold **BACK + RIGHT** for about **5 seconds**, so all three buttons are held together.
+
+![Step 2: Keep UP held and hold BACK plus RIGHT for about five seconds.](/img/mlink/dfu-2-hold-back-right.png)
+
+### 3. Release BACK + RIGHT
+
+Release **BACK + RIGHT**, while continuing to hold **UP** for another **1–2 seconds**.
+
+![Step 3: Release BACK and RIGHT, then keep holding UP for another one to two seconds.](/img/mlink/dfu-3-release-back-right.png)
+
+### 4. Release UP
+
+Release **UP**. Check that MLink detects the device in DFU mode before continuing.
+
+![Step 4: Release UP to complete the DFU entry sequence.](/img/mlink/dfu-4-release-up.png)
+
+The screen shown in these illustrations identifies the buttons; use MLink's device detection to confirm DFU mode rather than expecting the display to match the artwork.
+
+### Continue recovery
+
+Follow MLink's recovery instructions and select only the M1 firmware image specified by the application or support. Keep the USB cable connected until recovery finishes. After the M1 restarts, check its firmware version and basic operation.
+
+If MLink does not detect a DFU device, try a known data cable and a direct USB port, then repeat the sequence. Record any connection or driver message shown by the application and contact support if detection still fails. The [advanced recovery guide](./recover-unresponsive-m1) covers the separate ST-Link/SWD procedure when USB recovery is unavailable.
+
+## Diagnostics and help {#diagnostics}
+
+Export diagnostics from MLink when reporting a connection, update, backup, or recovery problem. Include your computer's operating system, MLink build, M1 firmware and Radio Core versions when available, and the exact message shown by the app.
+
+Email [support@monstatek.com](mailto:support@monstatek.com) with the diagnostics and a short description of the operation that failed.

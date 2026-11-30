@@ -1,22 +1,28 @@
 ---
 id: recover-unresponsive-m1
 title: Recover an Unresponsive M1
-description: Restore the STM32 firmware through the external SWD header with an ST-Link programmer.
+description: Try a forced reboot or MLink USB DFU recovery before last-resort STM32 recovery with an ST-Link programmer.
 sidebar_position: 5
 slug: /recover-unresponsive-m1
 ---
 
 <div className="guideMeta">Advanced recovery · 12 min read</div>
 
-:::danger[Last-resort procedure]
-SWD recovery erases and replaces the main STM32 firmware. Use it only when the M1 cannot complete a normal firmware update. Incorrect wiring or programming the wrong file can leave the device unusable.
-:::
-
 ## Starting with a forced reboot {#forced-reboot}
 
 Hold **Back + Right** for about five seconds. If the M1 starts, use the normal [firmware update procedure](./updating-firmware) instead of SWD recovery.
 
-If it remains unresponsive, continue below or contact [support@monstatek.com](mailto:support@monstatek.com).
+If it remains unresponsive, try USB DFU recovery below or contact [support@monstatek.com](mailto:support@monstatek.com).
+
+## Try MLink USB DFU recovery {#usb-dfu}
+
+If you have an MLink test application supplied by MonstaTek, try its USB recovery workflow before using an ST-Link programmer. Follow the [four illustrated DFU steps](./mlink#dfu-mode) in order: hold **UP**, add **BACK + RIGHT** for about **5 seconds**, release **BACK + RIGHT** while holding **UP** for another **1–2 seconds**, then release **UP**. Confirm that MLink detects the DFU device before continuing recovery.
+
+See [MLink availability](./mlink#availability) for the current test-build status. If USB recovery is unavailable or cannot detect the M1, contact support or use the advanced SWD procedure below.
+
+:::danger[Last-resort procedure]
+SWD recovery erases and replaces the main STM32 firmware. Use it only when the M1 cannot complete a normal firmware update. Incorrect wiring or programming the wrong file can leave the device unusable.
+:::
 
 ## What you need {#what-you-need}
 

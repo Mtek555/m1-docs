@@ -8,7 +8,8 @@ const categories = [
   { icon: "↗", title: "Start here", text: "Learn about the M1, navigate through menus, and get comfortable with the controls.", href: "/docs/getting-started" },
   { icon: "▦", title: "Device and storage", text: "Hardware, automatic folders, USB Drive, and settings.", href: "/docs/hardware-specifications" },
   { icon: "⌁", title: "Radio tools", text: "Sub-GHz, NFC, RFID, infrared, Wi-Fi, and Bluetooth workflows.", href: "/docs/sub-ghz" },
-  { icon: "↻", title: "Recovery", text: "Restore an unresponsive M1 with forced-reboot and SWD recovery procedures.", href: "/docs/recover-unresponsive-m1" },
+  { icon: "⌘", title: "MLink desktop tools", text: "Learn about the MLink test app, card backups, diagnostics, and illustrated USB DFU recovery.", href: "/docs/mlink" },
+  { icon: "↻", title: "Recovery", text: "Try a forced reboot or MLink USB DFU recovery before advanced SWD recovery.", href: "/docs/recover-unresponsive-m1" },
 ];
 
 const featureHighlights = [

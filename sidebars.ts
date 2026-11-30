@@ -12,7 +12,6 @@ const sidebars: SidebarsConfig = {
         "hardware-specifications",
         "features-overview",
         "updating-firmware",
-        { type: "link", label: "Web Manager", href: "https://control.monstatek.com" },
         { type: "link", label: "Current versions", href: "/docs/updating-firmware#versions" },
       ],
     },
@@ -35,6 +34,15 @@ const sidebars: SidebarsConfig = {
         },
         "gpio",
         "settings",
+      ],
+    },
+    {
+      type: "category",
+      label: "Tools",
+      collapsed: false,
+      items: [
+        "mlink",
+        { type: "link", label: "Web Manager", href: "https://control.monstatek.com" },
       ],
     },
     {
