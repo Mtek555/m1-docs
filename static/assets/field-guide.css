@@ -126,10 +126,17 @@ tr:last-child td { border-bottom: 0; }
 .m1-screen-list .selected { background: #E8232C; color: #FFFFFF; font-weight: 800; }
 .m1-screen-footer { padding-top: .4rem; border-top: 1px solid #8A8D93; font-size: .7rem; text-align: center; }
 .firmware-menu-figure { grid-column: 1 / -1; }
+.guide-inline-figure { width: 100%; max-width: 680px; margin: 1.25rem 0; }
+.guide-instruction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; margin: 1.25rem 0; }
+.guide-instruction > ol { margin: 0; padding-left: 1.5rem; }
+.guide-instruction > .guide-inline-figure { grid-column: auto; margin: 0; }
 .firmware-device { position: relative; width: min(calc(100% - 2.3rem), 680px); margin: 1.15rem auto; background: transparent; }
-.firmware-device > img { display: block; width: 100%; height: auto; }
-.device-framebuffer { position: absolute; left: 19.65%; top: 28.9%; width: 35.55%; aspect-ratio: 2 / 1; overflow: hidden; background: #fff; }
-.device-framebuffer > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+/* Display the clean device inside a 1290 x 600 window of its 1890 x 832 transparent canvas.
+ * Only surrounding empty padding is outside this window; the full enclosure stays visible. */
+.firmware-device, .manual-device { aspect-ratio: 1290 / 600; overflow: hidden; }
+/* Cover the full display in the device artwork, including its rounded corners. */
+.device-framebuffer { position: absolute; left: 20.46%; top: 28.33%; width: 33.1%; height: 39.33%; overflow: hidden; border-radius: 3% / 5%; background: #fff; }
+.device-framebuffer > img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .firmware-screen { position: absolute; left: 22.55%; top: 30.6%; width: 33.28%; height: 36.9%; overflow: hidden; background: #fff; color: #000; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .firmware-rows { height: 100%; display: grid; grid-template-rows: repeat(4, 1fr); }
 .firmware-rows > span { min-width: 0; display: flex; align-items: center; gap: 4.5%; padding: 0 5% 0 3.2%; color: #000; }
@@ -160,11 +167,11 @@ tr:last-child td { border-bottom: 0; }
 .manual-facts { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; color: var(--manual-grey); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
 .manual-facts span { display: flex; align-items: baseline; gap: .35rem; }
 .manual-facts strong { color: var(--manual-ink); font-size: 1.05rem; letter-spacing: -.03em; }
-.manual-hero-device { position: relative; width: 108%; margin: -1.2rem 0 0 6%; }
+.manual-hero-device { position: relative; width: 100%; min-width: 0; margin: 0; }
 .manual-figure-label { display: block; margin-top: -.2rem; color: var(--manual-grey); font-size: .66rem; text-align: center; letter-spacing: .12em; text-transform: uppercase; }
 
 .manual-device { position: relative; width: 100%; isolation: isolate; }
-.manual-device > img { display: block; width: 100%; height: auto; }
+.firmware-device > img, .manual-device > img { position: absolute; display: block; width: 146.5116%; max-width: none; height: auto; left: -19.3798%; top: -25%; }
 .manual-device-screen { position: absolute; z-index: 2; left: 22.55%; top: 30.6%; width: 33.28%; height: 36.9%; padding: 1.4% 1.1% .9%; display: flex; flex-direction: column; overflow: hidden; border-radius: 5%; background: #fff; color: #000; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.05; transform: translateZ(0); }
 .manual-device-screen > strong { padding-bottom: 2.6%; border-bottom: 1px solid rgba(0,0,0,.42); font-size: clamp(.36rem, .75vw, .62rem); letter-spacing: .08em; text-transform: uppercase; }
 .manual-screen-lines { flex: 1; display: grid; align-content: center; gap: 1.4%; }
@@ -227,7 +234,7 @@ tr:last-child td { border-bottom: 0; }
 .step-number { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #e8232c; color: #fff; font-size: .74rem; font-weight: 900; }
 .manual-step h3 { margin: 1rem 0 .7rem; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.035em; }
 .manual-step p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-.manual-step .manual-device { width: 114%; margin-left: -7%; }
+.manual-step .manual-device { width: 100%; min-width: 0; margin: 0; }
 .manual-note { margin: 1.2rem 0 0; padding: 1.3rem 1.5rem; display: grid; grid-template-columns: 110px 1fr; gap: 1rem; border-left: 3px solid #e8232c; background: var(--bg-elev); }
 .manual-note strong { color: var(--text); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .manual-note p { margin: 0; color: var(--muted); }
@@ -367,7 +374,7 @@ dialog::backdrop { background: rgba(0,0,0,.65); backdrop-filter: blur(3px); }
   .manual-hero { min-height: auto; margin: 0; padding: 3rem 1.2rem 2.4rem; grid-template-columns: 1fr; }
   .manual-hero .breadcrumbs { position: static; margin-bottom: 2.2rem; }
   .manual-hero h1 { font-size: clamp(3.1rem, 15vw, 4.6rem); }
-  .manual-hero-device { width: 128%; margin: 0 0 0 -7%; }
+  .manual-hero-device { width: 100%; margin: 0; }
   .manual-device-screen > strong { font-size: clamp(.3rem, 1.45vw, .55rem); }
   .manual-screen-lines span { font-size: clamp(.28rem, 1.3vw, .5rem); }
   .manual-device-screen small { font-size: clamp(.22rem, 1vw, .4rem); }
@@ -381,7 +388,7 @@ dialog::backdrop { background: rgba(0,0,0,.65); backdrop-filter: blur(3px); }
   .placement-art { width: 120%; transform: translateX(-8%); }
   .manual-step, .manual-step:nth-child(even) { min-height: 0; grid-template-columns: 1fr; padding: 1.2rem; }
   .manual-step:nth-child(even) .manual-step-copy { order: 0; }
-  .manual-step .manual-device { width: 114%; margin-left: -7%; }
+  .manual-step .manual-device { width: 100%; min-width: 0; margin: 0; }
   .manual-note { grid-template-columns: 1fr; }
   .manual-split .manual-section-head { position: static; }
   .pet-art { min-height: 330px; }
@@ -391,4 +398,14 @@ dialog::backdrop { background: rgba(0,0,0,.65); backdrop-filter: blur(3px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+@media (max-width: 900px) {
+  .guide-instruction { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .guide-inline-figure .workflow-row { flex-direction: column; align-items: stretch; }
+  .guide-inline-figure .workflow-row span { min-width: 0; flex: auto; }
+  .guide-inline-figure .workflow-row b { transform: rotate(90deg); }
 }

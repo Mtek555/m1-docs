@@ -18,7 +18,7 @@ import GuideHtml from '@site/src/components/GuideHtml';
 
 ## Sub-GHz menu {#menu}
 
-<GuideHtml html={"<div class=\"table-wrap\"><table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody><tr><td>Scan</td><td>Listen for and decode supported signals.</td></tr><tr><td>Record</td><td>Capture pulse timing as RAW data.</td></tr><tr><td>Replay</td><td>Open and transmit a saved capture.</td></tr><tr><td>Frequency Reader</td><td>Locate a strong nearby carrier.</td></tr><tr><td>Remap Tx pin</td><td>Choose the built-in or supported external transmit path.</td></tr></tbody></table></div>"} />
+<GuideHtml html={"<div class=\"table-wrap\"><table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody><tr><td>Scan</td><td>Listen for and decode supported signals.</td></tr><tr><td>Record</td><td>Capture pulse timing as RAW data.</td></tr><tr><td>Replay</td><td>Open and transmit a saved capture.</td></tr><tr><td>Frequency Reader</td><td>Locate a strong nearby carrier.</td></tr><tr><td>Remap Tx pin</td><td>Choose the built-in or supported external transmit path.</td></tr></tbody></table></div><figure id=\"visuals\" class=\"guide-inline-figure menu-figure firmware-menu-figure\"><div class=\"firmware-device\" role=\"img\" aria-label=\"Sub-GHz: Scan, Record, Replay, Frequency Reader, Remap Tx pin. Scan selected.\"><img src=\"/assets/manual/m1-device-guide.png\" alt=\"\"><div class=\"device-framebuffer\"><img src=\"/assets/screens/sub-ghz.svg\" alt=\"\" width=\"128\" height=\"64\"></div></div><figcaption><strong>Sub-GHz</strong><span>Four rows are visible at a time. Use Up and Down to scroll through all 5 items.</span></figcaption></figure>"} />
 
 ## Scan {#scan}
 
@@ -26,7 +26,7 @@ import GuideHtml from '@site/src/components/GuideHtml';
 
 ## Record {#record}
 
-<GuideHtml html={"<p>Record saves the timing of a Sub-GHz signal as a RAW capture when decoded protocol data is not required or available.</p><div class=\"menu-path\"><strong>Menu path</strong>Main Menu → Sub-GHz → Record</div><ol><li>Use Left and Right on Ready to select a fixed frequency; modulation changes automatically for the range.</li><li>Press Center on Start.</li><li>Operate the authorized transmitter briefly.</li><li>Press Center or Back to stop and finalize the temporary capture.</li><li>Press Center to replay once. After completion, hold Center to repeat only while held.</li><li>Press Down on Save to name and keep the recording.</li><li>Press Left or Back from Complete to discard and return to Ready.</li></ol><div class=\"callout warning\"><strong>Overflow</strong><p>If buffer or sample overflow appears, discard the capture, shorten the recording, reduce unrelated RF activity, and retry.</p></div>"} />
+<GuideHtml html={"<p>Record saves the timing of a Sub-GHz signal as a RAW capture when decoded protocol data is not required or available.</p><div class=\"menu-path\"><strong>Menu path</strong>Main Menu → Sub-GHz → Record</div><ol><li>Use Left and Right on Ready to select a fixed frequency; modulation changes automatically for the range.</li><li>Press Center on Start.</li><li>Operate the authorized transmitter briefly.</li><li>Press Center or Back to stop and finalize the temporary capture.</li><li>Press Center to replay once. After completion, hold Center to repeat only while held.</li><li>Press Down on Save to name and keep the recording.</li><li>Press Left or Back from Complete to discard and return to Ready.</li></ol><div class=\"callout warning\"><strong>Overflow</strong><p>If buffer or sample overflow appears, discard the capture, shorten the recording, reduce unrelated RF activity, and retry.</p></div><figure class=\"guide-inline-figure workflow-figure\"><div class=\"workflow-title\">RAW recording</div><div class=\"workflow-row\"><span>Ready</span><b aria-hidden=\"true\">→</b><span>Record</span><b aria-hidden=\"true\">→</b><span>Stop</span><b aria-hidden=\"true\">→</b><span>Replay or Save</span></div></figure>"} />
 
 ## Replay {#replay}
 
@@ -43,10 +43,6 @@ import GuideHtml from '@site/src/components/GuideHtml';
 ## Troubleshooting {#troubleshooting}
 
 <GuideHtml html={"<div class=\"table-wrap\"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>No signal</td><td>Move closer, verify the source battery, and try the expected frequency.</td></tr><tr><td>No decode</td><td>Try the correct modulation or make a short RAW recording.</td></tr><tr><td>Record will not start</td><td>Check mount state, free space, and write access.</td></tr><tr><td>Replay fails</td><td>Verify file, frequency, output selection, compatibility, and regional permission.</td></tr><tr><td>Tuning failed</td><td>Return and choose another supported frequency.</td></tr></tbody></table></div>"} />
-
-## Visual guide {#visuals}
-
-<GuideHtml html={"<div class=\"visual-set\"><figure class=\"menu-figure firmware-menu-figure\"><div class=\"firmware-device\" role=\"img\" aria-label=\"Sub-GHz: Scan, Record, Replay, Frequency Reader, Remap Tx pin. Scan selected.\"><img src=\"/assets/manual/m1-device-boot.png\" alt=\"\"><div class=\"device-framebuffer\"><img src=\"/assets/screens/sub-ghz.svg\" alt=\"\" width=\"128\" height=\"64\"></div></div><figcaption><strong>Sub-GHz</strong><span>Four rows are visible at a time. Use Up and Down to scroll through all 5 items.</span></figcaption></figure><figure class=\"workflow-figure\"><div class=\"workflow-title\">RAW recording</div><div class=\"workflow-row\"><span>Ready</span><b aria-hidden=\"true\">→</b><span>Record</span><b aria-hidden=\"true\">→</b><span>Stop</span><b aria-hidden=\"true\">→</b><span>Replay or Save</span></div></figure></div>"} />
 
 
 ---
